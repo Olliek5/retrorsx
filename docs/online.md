@@ -76,6 +76,11 @@ comes back at the next start while its folder exists: rename the folder to hide
 a system. Lists already in your `playlists` folder are never replaced. A list seeded
 from the share is kept when the server is offline or its address is cleared.
 
+The lists can also be filled on a computer straight from a ps3netsrv share with
+`scripts/share_playlists.py`: give it the package's starter playlists, the share
+path and the server's IP address, and it writes filled `.lpl` files to copy into
+the console's playlists folder, for when refreshing on the PS3 is too slow.
+
 | Folder | Lists |
 | --- | --- |
 | `psx/` | PlayStation: `.cue`, `.chd`, `.pbp`, `.m3u` |
