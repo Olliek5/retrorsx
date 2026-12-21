@@ -2311,7 +2311,16 @@ Load Content entry and host tests against a live ps3netsrv server.
  static const setting_desc_t np_desc_0[] = {
  /* GENERATED: rows come from settings_def_netplay_action.h in order. */
  #include "../settings/settings_def_netplay_action.h"
-@@ -22951,6 +22964,42 @@ static void settings_build_nfsclient(
+@@ -21850,6 +21863,8 @@ static void settings_build_netplay(
+       {
+             ADD_DESC(np_desc_0);
+       }
++#elif defined(HAVE_PS3NETCLIENT)
++      ADD_DESC(np_desc_0);
+ #endif
+ 
+       START_SUB_GROUP(list, list_info, "Netplay", &group_info, &subgroup_info, parent_group);
+@@ -22951,6 +22966,42 @@ static void settings_build_nfsclient(
  #undef NFS_UINT
  #endif
  
@@ -2354,7 +2363,7 @@ Load Content entry and host tests against a live ps3netsrv server.
  typedef struct settings_build_entry
  {
     enum settings_list_type type;
-@@ -23167,6 +23216,9 @@ static const settings_build_entry_t settings_build_registry[] = {
+@@ -23167,6 +23218,9 @@ static const settings_build_entry_t settings_build_registry[] = {
  #ifdef HAVE_NFSCLIENT
     { SETTINGS_LIST_NFSCLIENT, settings_build_nfsclient, NULL, 0, MSG_UNKNOWN, MSG_UNKNOWN, MSG_UNKNOWN },
  #endif
@@ -2364,6 +2373,15 @@ Load Content entry and host tests against a live ps3netsrv server.
  };
  
  static bool setting_append_list(
+@@ -23787,7 +23841,7 @@ static const settings_desc_table_t settings_desc_registry[] = {
+    { core_updater_desc_2, (uint16_t)ARRAY_SIZE(core_updater_desc_2) },
+ #endif
+ #endif
+-#ifdef HAVE_SMBCLIENT
++#if defined(HAVE_SMBCLIENT) || defined(HAVE_NFSCLIENT) || defined(HAVE_PS3NETCLIENT)
+    { np_desc_0, (uint16_t)ARRAY_SIZE(np_desc_0) },
+ #endif
+ #if defined(HAVE_NETWORKING)
 --- a/msg_hash.h
 +++ b/msg_hash.h
 @@ -20058,6 +20058,9 @@ enum msg_hash_enums
