@@ -54,6 +54,7 @@ defaults can stay local.
 | [0040](../patches/retroarch/0040-menu-drop-freed-system-icons.patch) | The menu no longer draws a system icon that a list refresh has freed, which could freeze the console at the end of a scan | Local only |
 | [0041](../patches/retroarch/0041-ps3-tell-about-a-new-version.patch) | At a start into the menu, looks for a newer RetroRSX in the background and shows what is new, with Remind Me Later and Skip This Version; Settings > Core > Updater Settings turns it off | Local only |
 | [0042](../patches/retroarch/0042-rsx-menu-text-in-its-own-width.patch) | RSX driver: letters in the lists and boxes of Ozone and XMB are no longer stretched by a third, and text stays inside its box | Not sent yet |
+| [0043](../patches/retroarch/0043-ps3netsrv-network-vfs.patch) | `ps3net://` network VFS backend for PS3 Net Server: browse and stream games from a ps3netsrv share, with `ps3net_server`, `ps3net_port` and `ps3net_timeout` under Settings → Network ([how](ps3netsrv.md)) | Local only |
 
 ### Network and extras (18 December 2026)
 
