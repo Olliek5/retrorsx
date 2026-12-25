@@ -54,4 +54,4 @@ Cloud Sync has no PS3 Net Server driver.
   `libretro-common/vfs/vfs_implementation_ps3net.c`).
 - Verified on the host against a live ps3netsrv server: directory listing (53 entries),
   stat, open/read/seek with SHA-256, multiple open files, errors and closed-port timeouts.
-  Not yet tested on PS3 hardware.
+  Verified on a PS3 with custom firmware 4.93: browsing the share and streaming games.
